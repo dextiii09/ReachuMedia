@@ -18,10 +18,18 @@
 .testimonial-card figcaption img { width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; object-fit: contain; }
 .testimonial-card figcaption strong { display: block; font-size: 16px; }
 .testimonial-card figcaption span { display: block; font-size: 14px; color: #44545b; }
-.team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
 .team-card { min-width: 0; }
 .team-photo { aspect-ratio: 1; overflow: hidden; border-radius: 8px; background: #dce2d5; }
 .team-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.team-photo-placeholder {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  color: #435f2e;
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 650;
+}
 .team-card:first-child img { object-position: 55% 55%; }
 .team-card:last-child img { object-position: 50% 100%; }
 .team-card h3 { font-size: 24px; line-height: 1.3; margin-top: 18px; }
@@ -30,7 +38,7 @@
 @media (max-width: 800px) {
   .testimonial-grid { grid-template-columns: minmax(0, 1fr); }
   .testimonial-card blockquote p { font-size: 20px; }
-  .team-grid { gap: 20px; }
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .team-card h3 { font-size: 22px; }
   .campaign-metrics { gap: 18px; padding: 24px; }
   .campaign-metrics .campaign-status-value { font-size: 24px; }

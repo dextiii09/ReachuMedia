@@ -72,9 +72,19 @@ function teamSection() {
   const people = [
     ['Suraj', 'Founder', 'suraj.jpg', 'suraj_rajput0610'],
     ['Dhruv', 'Co-founder', 'dhruv.jpg', 'ig.dexter_09'],
+    ['Aman', 'Co-founder'],
     ['Rishi', 'Chief Financial Officer (CFO)', 'rishi.jpg', 'rishi.7.0'],
   ];
-  return `<section class="section team-section"><div class="container"><div class="section-heading"><div>${label('THE PEOPLE BEHIND REACHUP')}<h2>Meet the <em>team.</em></h2></div><p>Based in Mohali.<br>Working with brands across India.</p></div><div class="team-grid">${people.map(([name, role, photo, instagram]) => `<article class="team-card"><div class="team-photo"><img src="assets/people/${photo}" alt="${name}, ${role}" loading="lazy" decoding="async"></div><h3>${name}</h3><p>${role}</p><a class="text-link" href="https://www.instagram.com/${instagram}/" target="_blank" rel="noopener noreferrer" aria-label="${name} on Instagram">@${instagram} ${icon('diagonal')}</a></article>`).join('')}</div></div></section>`;
+  const cards = people.map(([name, role, photo, instagram]) => {
+    const portrait = photo
+      ? `<img src="assets/people/${photo}" alt="${name}, ${role}" loading="lazy" decoding="async">`
+      : `<span class="team-photo-placeholder" aria-hidden="true">${name[0]}</span>`;
+    const instagramLink = instagram
+      ? `<a class="text-link" href="https://www.instagram.com/${instagram}/" target="_blank" rel="noopener noreferrer" aria-label="${name} on Instagram">@${instagram} ${icon('diagonal')}</a>`
+      : '';
+    return `<article class="team-card"><div class="team-photo">${portrait}</div><h3>${name}</h3><p>${role}</p>${instagramLink}</article>`;
+  });
+  return `<section class="section team-section"><div class="container"><div class="section-heading"><div>${label('THE PEOPLE BEHIND REACHUP')}<h2>Meet the <em>team.</em></h2></div><p>Based in Mohali.<br>Working with brands across India.</p></div><div class="team-grid">${cards.join('')}</div></div></section>`;
 }
 
 function home() {
